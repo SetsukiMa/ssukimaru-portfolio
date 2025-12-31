@@ -1,0 +1,361 @@
+
+        /* ===================== GLOBAL ===================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Courier New", Courier, monospace;
+            overflow-x: hidden;
+            color: white;
+            background-color: #1a0033;
+            zoom: 106%;
+        }
+
+        marquee {
+            background: #ffff00;
+            color: black;
+            font-weight: bold;
+            padding: 5px;
+            z-index: 1000;
+            position: relative;
+        }
+
+        /* ===================== WINDOWS 98 DESKTOP BACKGROUND ===================== */
+        .desktop-bg {
+    width: 100%;
+    height: 100vh;
+
+    background-image: url("images/win98-bg.png");
+    background-repeat: no-repeat;   /* ⛔ stop repeating */
+    background-position: center;    /* center it */
+    background-size: cover;         /* 🔥 stretch to fill */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid #000;
+}
+
+        /* ===================== DESKTOP ICONS ===================== */
+        .desktop-icons-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1;
+        }
+
+        .desktop-icon {
+            width: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-size: 11px;
+            text-align: center;
+            text-shadow: 1px 1px #000;
+            cursor: pointer;
+        }
+
+        .icon-graphic {
+            width: 32px;
+            height: 32px;
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #000080;
+        }
+
+        .desktop-icon:hover .icon-graphic {
+            background: #000080;
+            color: #fff;
+            border: 2px inset #fff;
+        }
+
+        /* ===================== TASKBAR ===================== */
+        .taskbar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: #c0c0c0;
+            border-top: 2px outset #fff;
+            display: flex;
+            align-items: center;
+            padding: 2px;
+            z-index: 100;
+            box-sizing: border-box;
+        }
+
+        .start-btn {
+            height: 22px;
+            padding: 0 6px;
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: black;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .start-btn:active {
+            border: 2px inset #fff;
+        }
+
+        .start-btn-logo {
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(45deg, red, yellow, green, blue);
+        }
+
+        .taskbar-divider {
+            width: 2px;
+            height: 20px;
+            background: gray;
+            border-left: 1px solid white;
+            margin: 0 6px;
+        }
+
+        .active-app-tab {
+            height: 22px;
+            background: #e0e0e0;
+            border: 2px inset #fff;
+            padding: 0 10px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            color: black;
+            max-width: 150px;
+        }
+
+        .system-tray {
+            margin-left: auto;
+            border: 2px inset #fff;
+            padding: 0 8px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            color: black;
+        }
+
+        /* ===================== APP WINDOW (SsukiMaru's_Portfolio.exe) ===================== */
+        .win98-desktop-window {
+            width: 90%;
+            max-width: 850px;
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            color: black;
+            z-index: 10;
+        }
+
+        .title-bar {
+            background: linear-gradient(to right, #000080, #1084d0);
+            padding: 3px 6px;
+            font-weight: bold;
+            font-size: 12px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .window-btns {
+            display: flex;
+            gap: 2px;
+        }
+
+        .win-btn {
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            width: 16px;
+            height: 14px;
+            font-size: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: black;
+        }
+
+        .content-area {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            padding: 10px;
+            gap: 10px;
+            background: #c0c0c0;
+        }
+
+        .sidebar {
+            border: 2px inset #fff;
+            padding: 10px;
+            background: #e0e0e0;
+        }
+
+        .main-view {
+            border: 2px inset #fff;
+            padding: 20px;
+            background: white;
+            height: 350px;
+            overflow-y: auto;
+        }
+
+        .menu-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: black;
+            margin-bottom: 15px;
+            font-size: 11px;
+        }
+
+        .icon-box {
+            width: 32px;
+            height: 32px;
+            background: #fff;
+            border: 2px inset #eee;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 9px;
+        }
+
+        /* ===================== CHAOS SECTION ===================== */
+        .chaos-section {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+
+    background-color: #1a0033;
+    background-image: 
+        linear-gradient(45deg, #000066 25%, transparent 25%), 
+        linear-gradient(-45deg, #000066 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #000066 75%), 
+        linear-gradient(-45deg, transparent 75%, #000066 75%);
+    background-size: 80px 80px;
+    animation: moveBackground 15s linear infinite;
+}
+
+
+        @keyframes moveBackground {
+            from { background-position: 0 0; }
+            to { background-position: 80px 80px; }
+        }
+
+        .neon-text {
+            color: #ff00ff;
+            text-shadow: 2px 2px #00ffff;
+            font-size: 2.5em;
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        /* ===================== Paint Monitor & Popups ===================== */
+        .paint-monitor {
+    width: 100%;
+    max-width: 1200px;
+    height: 600px;
+    background: #c0c0c0;
+    border: 3px outset #fff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 15px 15px 0 rgba(0,0,0,0.6);
+}
+
+        .paint-title {
+            background: linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+            padding: 4px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 1px 1px black;
+        }
+
+        .popup-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+.popup-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border: 2px inset #fff;
+    margin-bottom: 8px;
+    background: black;
+}
+
+.popup {
+    background: #c0c0c0;
+    border: 5px outset #fff;
+    padding: 10px;
+    box-sizing: border-box;
+    width: 300px;
+    box-shadow: 5px 5px 0 black;
+    color: black;
+}
+
+.popup-left {
+    position: absolute;
+    left: 3vw;              /* scales with screen */
+    top: 20vh;              /* scales vertically */
+    max-width: 28vw;        /* never too wide */
+    min-width: 220px;       /* never too small */
+    transform: rotate(-4deg);
+}
+
+.popup-right {
+    position: absolute;
+    right: 3vw;
+    top: 22vh;
+    max-width: 28vw;
+    min-width: 220px;
+    transform: rotate(3deg);
+}
+
+
+
+        .img-placeholder {
+            background:#39FF14;
+            border:2px inset #fff;
+            height:120px;
+            margin-bottom:10px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#ff00ff;
+            font-weight:bold;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 750px) {
+            .content-area { grid-template-columns: 1fr; }
+            .desktop-icons-container { display: none; }
+            .win98-desktop-window { width: 95%; margin-top: -30px; }
+            .paint-monitor { width: 90%; height: 400px; }
+        }

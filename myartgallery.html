@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SsukiMaru - My Art Gallery</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: "Courier New", monospace;
+            background: #008080;
+            color: black;
+        }
+
+        h1 {
+            text-align: center;
+            color: #800080;
+            text-shadow: 1px 1px #00ffff;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Container for all rows */
+        .gallery-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Individual Windows */
+        .window {
+            background: #c0c0c0;
+            border: 4px outset #fff;
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+
+        /* Title Bar */
+        .title-bar {
+            background: linear-gradient(90deg, #800080, #ff00ff);
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-bar span {
+            font-size: 14px;
+        }
+
+        .title-bar .close-btn {
+            background: #c0c0c0;
+            border: 1px solid #000;
+            padding: 0 5px;
+            cursor: pointer;
+        }
+
+        /* Window body */
+        .win-body {
+            background: #fff;
+            border: 2px inset #fff;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .win-body img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover; /* ensures same size */
+            margin-bottom: 10px;
+            border: 2px solid #ff00ff;
+        }
+
+        .win-body h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: #800080;
+        }
+
+        .win-body p {
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .gallery-row {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .xp-button {
+            margin-top: 10px;
+            padding: 5px 15px;
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            color: black;
+            display: inline-block;
+        }
+
+        /* ====== LIGHTBOX STYLES ====== */
+        .lightbox {
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .lightbox-content {
+            position: relative;
+            background: #fff;
+            padding: 10px;
+            border: 4px outset #fff;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .lightbox .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #c0c0c0;
+            border: 1px solid #000;
+            padding: 2px 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Art Gallery</h1>
+    <div class="subtitle">Click to view</div>
+
+    <!-- ROW 1 -->
+    <div class="gallery-row">
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 1</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder1.png" alt="Artwork 1">
+                <h3>Pubmats 1</h3>
+                <p>Resident Evil Vibes Pubmat</p>
+            </div>
+        </div>
+
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 2</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder2.png" alt="Artwork 2">
+                <h3>Photo Manipulation</h3>
+                <p>Resident Evil Vibes Photo Manip using Photoshop</p>
+            </div>
+        </div>
+
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 3</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder3.png" alt="Artwork 3">
+                <h3>Your Name - Stairs</h3>
+                <p>Photo Manip Edit for My Photography Class</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="gallery-row">
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 4</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder4.png" alt="Artwork 4">
+                <h3>Your Name - Mountain</h3>
+                <p>Photo Manip Edit for My Photography Class</p>
+            </div>
+        </div>
+
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 5</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder5.png" alt="Artwork 5">
+                <h3>Keep Going Banner</h3>
+                <p>A Banner art i created for our game "Keep Going" for PGDX 2025 Convention</p>
+            </div>
+        </div>
+
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 6</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder6.png" alt="Artwork 6">
+                <h3>Rest Easy</h3>
+                <p>Diluc and Jean Fanart</p>
+            </div>
+        </div>
+    </div>
+
+       <!-- ROW 3 -->
+    <div class="gallery-row">
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 7</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder7.png" alt="Artwork 4">
+                <h3>Are you Hiding?</h3>
+                <p>Reversed Chibi Art of Blade</p>
+            </div>
+        </div>
+
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 8</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder8.png" alt="Artwork 5">
+                <h3>Stella's Picture</h3>
+                <p>An OC Art Me and KkiraiMaru made</p>
+            </div>
+        </div>
+
+        <div class="window" onclick="openLightbox(this)">
+            <div class="title-bar">
+                <span>Artwork 9</span>
+                <div class="close-btn">X</div>
+            </div>
+            <div class="win-body">
+                <img src="images/placeholder9.png" alt="Artwork 6">
+                <h3>Hawk</h3>
+                <p>Hawk Laying Down</p>
+            </div>
+        </div>
+    </div>
+
+    <center><a href="index.html" class="xp-button">Go Back Home</a></center>
+
+    <!-- LIGHTBOX OVERLAY -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <div class="close-btn" onclick="closeLightbox()">X</div>
+            <img id="lightbox-img" src="" alt="Artwork">
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(windowDiv) {
+            const imgSrc = windowDiv.querySelector('img').src;
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.getElementById('lightbox-img').src = '';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SsukiMaru - About Me.EXE</title>
+<style>
+/* ===================== BODY ===================== */
+body {
+    margin: 0;
+    padding: 0;
+    background:  #008080 url('https://web.archive.org/web/20090829215016/http://geocities.com/Tokyo/6755/stars.gif') repeat;
+    font-family: "Courier New", Courier, monospace;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===================== MARQUEE ===================== */
+marquee {
+    background: #ffff00;
+    color: black;
+    font-weight: bold;
+    padding: 5px;
+    z-index: 1000;
+}
+
+/* ===================== FISH AQUARIUM ===================== */
+.fish {
+    position: absolute;
+    width: 60px;
+    animation: swim linear infinite;
+}
+
+@keyframes swim {
+    0% { transform: translateX(0) translateY(0) rotate(0deg); }
+    25% { transform: translateX(200px) translateY(40px) rotate(10deg); }
+    50% { transform: translateX(400px) translateY(-20px) rotate(-10deg); }
+    75% { transform: translateX(600px) translateY(60px) rotate(5deg); }
+    100% { transform: translateX(800px) translateY(0) rotate(0deg); }
+}
+
+/* ===================== FLOATING DECOR ===================== */
+.decor {
+    position: absolute;
+    z-index: 1;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* ===================== MAIN WINDOW ===================== */
+.main-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.huge-window {
+    width: 90%;
+    max-width: 1000px;
+    background: #c0c0c0;
+    border: 4px outset #fff;
+    box-shadow: 15px 15px 0px rgba(0,0,0,0.7);
+    color: black;
+    display: flex;
+    flex-direction: column;
+}
+
+.title-bar {
+    background: linear-gradient(90deg, #800080, #ff00ff);
+    padding: 5px 10px;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.win-body {
+    display: flex;
+    padding: 20px;
+    gap: 30px;
+    background: #e0e0e0;
+    border: 2px inset #fff;
+    margin: 10px;
+}
+
+/* LEFT SIDE: TEXT */
+.text-side {
+    flex: 1.5;
+    padding: 10px;
+    background: white;
+    border: 2px inset #fff;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* RIGHT SIDE: IMAGE */
+.image-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-img {
+    width: 100%;
+    border: 5px solid #ff00ff;
+    box-shadow: 5px 5px 0px #00ffff;
+    background: #39FF14;
+}
+
+/* RETRO EFFECTS */
+h1 { color: #800080; text-shadow: 1px 1px #00ffff; }
+.blink { animation: blinker 1s linear infinite; color: red; font-weight: bold; }
+@keyframes blinker { 50% { opacity: 0; } }
+
+.xp-button {
+    margin-top: 10px;
+    padding: 5px 15px;
+    background: #c0c0c0;
+    border: 2px outset #fff;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    color: black;
+    display: inline-block;
+}
+
+/* POPUPS / VIRUS VIBE */
+.popup {
+    position: absolute;
+    background: #c0c0c0;
+    border: 3px outset #fff;
+    padding: 10px;
+    color: black;
+    box-shadow: 5px 5px 0px black;
+    z-index: 5;
+    animation: shake 1.5s infinite;
+    font-size: 12px;
+}
+
+@keyframes shake {
+    0% { transform: translate(0,0) rotate(0deg); }
+    25% { transform: translate(2px,-1px) rotate(1deg); }
+    50% { transform: translate(-2px,1px) rotate(-1deg); }
+    75% { transform: translate(1px,-2px) rotate(1deg); }
+    100% { transform: translate(0,0) rotate(0deg); }
+}
+</style>
+</head>
+<body>
+
+<marquee scrollamount="10">Ugh.... I manage to broke this part.. SEND HELP ASAP! ! ! </marquee>
+
+<!-- FLOATING GIFS - GREENERY / AERO THEME -->
+<!-- GREEN‑AERO / NATURAL FLAVOR GIFS -->
+<div class="decor" style="top:5%; left:15%;"><img src="https://gifcities.org/tiles/BgStars01.gif" alt="stars"></div>
+<div class="decor" style="top:20%; left:75%;"><img src="https://gifcities.org/tiles/BubblyBubble.gif" alt="bubble"></div>
+<div class="decor" style="top:45%; left:10%;"><img src="https://gifcities.org/blocks/WaterRipple.gif" alt="ripple"></div>
+<div class="decor" style="top:60%; right:15%;"><img src="https://icegif.com/wp-content/uploads/cape.gif" alt="cape"></div>
+<div class="decor" style="top:30%; left:40%;"><img src="https://media.giphy.com/media/RlGqZec1g2UfW/giphy.gif" alt="green swirl"></div>
+<div class="decor" style="top:70%; left:85%;"><img src="https://media.giphy.com/media/3o7TKtnuHOHHUjR38Y/giphy.gif" alt="aero swirl"></div>
+<div class="decor" style="top:10%; right:25%;"><img src="https://media.giphy.com/media/WS9YjUXVq5H0RkjMNo/giphy.gif" alt="floating leaf"></div>
+<div class="decor" style="top:80%; left:25%;"><img src="https://media.giphy.com/media/5xaOcLGvzHxDKjufnLW/giphy.gif" alt="floating plant"></div>
+<div class="decor" style="top:55%; left:55%;"><img src="https://media.giphy.com/media/xUPGcEliCc7bETyfO8/giphy.gif" alt="green sparkle"></div>
+<div class="decor" style="top:40%; left:20%;"><img src="https://media.giphy.com/media/26FxCOdhlvEQXbeH6/giphy.gif" alt="light sparkle"></div>
+<div class="decor" style="top:65%; right:40%;"><img src="https://media.giphy.com/media/3o7abKGMmJq12thUFW/giphy.gif" alt="gentle waves"></div>
+<div class="decor" style="top:50%; left:80%;"><img src="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif" alt="aqua bubble"></div>
+
+
+
+<!-- FISH AQUARIUM -->
+<div class="fish"><img src="images/blobfish.png" alt="blobfish"></div>
+<div class="fish"><img src="images/carp.png" alt="carp"></div>
+<div class="fish"><img src="images/catfish.png" alt="catfish"></div>
+<div class="fish"><img src="images/chub.png" alt="chub"></div>
+<div class="fish"><img src="images/largemouth bass.png" alt="largemouth bass"></div>
+<div class="fish"><img src="images/perch.png" alt="perch"></div>
+<div class="fish"><img src="images/pike.png" alt="pike"></div>
+<div class="fish"><img src="images/salmon.png" alt="salmon"></div>
+<div class="fish"><img src="images/sardinella.png" alt="sardinella"></div>
+<div class="fish"><img src="images/seal.png" alt="seal"></div>
+<div class="fish"><img src="images/shrimp.png" alt="shrimp"></div>
+<div class="fish"><img src="images/trout.png" alt="trout"></div>
+
+<style>
+.fish {
+    position: absolute;
+    width: 60px;
+    transition: transform 2s linear;
+}
+</style>
+
+<script>
+const fishes = document.querySelectorAll('.fish');
+
+fishes.forEach(fish => {
+    // Set initial position
+    fish.style.top = Math.random() * window.innerHeight + 'px';
+    fish.style.left = Math.random() * window.innerWidth + 'px';
+
+    function moveFish() {
+        const x = Math.random() * (window.innerWidth - 60); // prevent overflow
+        const y = Math.random() * (window.innerHeight - 60);
+        const scaleX = Math.random() > 0.5 ? 1 : -1; // flip horizontally randomly
+        fish.style.transform = `translate(${x}px, ${y}px) scaleX(${scaleX})`;
+    }
+
+    // Move every 2-4 seconds randomly
+    setInterval(moveFish, 2000 + Math.random() * 2000);
+});
+</script>
+
+
+<!-- POPUPS / VIRUS VIBE -->
+<div class="popup" style="top:200px; left:5%;">Warning.exe<br>Memory Leak Detected!</div>
+<div class="popup" style="top:400px; right:10%;">Alert.sys<br>Unknown Activity!</div>
+
+<!-- MAIN WINDOW -->
+<div class="main-container">
+    <div class="huge-window">
+        <div class="title-bar">
+            <span>SsukiMaru_System_Info.exe</span>
+            <div style="background:#c0c0c0; border:1px solid #000; padding:0 5px; color:black;">X</div>
+        </div>
+
+        <div class="win-body">
+            <div class="text-side">
+                <h1>Who is SsukiMaru?</h1>
+                <p class="blink">*** WASHED CONTENT CREATOR DETECTED ***</p>
+
+                <p> Hi! My Name is SsukiMaru and i am a 20 year old Computer Science student! Aside from coding,
+                    I have a huge passion for Arts thus i edit alot of photos and videos.
+                </p>
+
+                <p> Aside from editing photos and videos, I LOVE WORLD BUILDING. Just watching shows with Fantasy vibe keeps me going.
+                </p>
+
+
+
+               
+                <p>Back then, i got inspired by various Minecraft content creator like ExplodingTNT, Ssundee, Etc. It inspired me to create my first 
+                    video which is just a sh**ty version of a TNT cannon lol
+                </p>
+
+                <p>After a while,I tried experimenting to different videos and eventually i managed to hit 38k subscribers around 2023 which sadly became inactive
+                    due to college. (channel link should be at the home page lol)
+                </p>
+
+                 <p>Currently.i am an <strong>Indie Game Developer</strong> on my free time with the help of @KkiraiMaru.</p>
+
+
+                
+                
+               
+                <center>
+                    <a href="index.html" class="xp-button">Go Back Home</a>
+                </center>
+            </div>
+
+            <div class="image-side">
+                <div class="profile-img">
+                    <img src="images/placeholder_pfp.png" style="width:100%" alt="PUT_YOUR_PFP_HERE">
+                </div>
+                <p><i>(This is me on the internet!)</i></p>
+                <img src="https://exo.pet/images/buttons/88x31/web/0701msz_19980702.gif" style="width:400px" alt="welcome">
+            </div>
+        </div>
+
+        <div style="background:#c0c0c0; border-top:2px solid #808080; padding:3px; font-size:10px;">
+            Status: Thinking about game design...
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
